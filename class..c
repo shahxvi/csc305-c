@@ -32,6 +32,7 @@ typedef struct {
 	char status[100];
 	Staff staff;
 }Parcel;
+
 //constructor for Person
 
 void initDefaultPerson(Person *p) {
@@ -269,4 +270,27 @@ void parcelToString(Parcel *p, char buffer[]) {
             "Staff     -> %s\n", senderStr, recipientStr, p->contents, 
 			                     p->packaging, p->weight, p->length, 
 								 p->width, p->height,p->status, staffStr);
+}
+
+int main() {
+    // 1. Create data for sender, recipient, and staff
+    Sender s1;
+    initSender(&s1, "Ali", 123456789, "Arau, Perlis");
+
+    Recipient r1;
+    initRecipient(&r1, "Siti", 987654321, "Kangar, Perlis");
+
+    Staff st1;
+    initStaff(&st1, "Ahmad", 112233445, "Jitra, Kedah", "STF001", "pass123");
+
+    // 2. Create data for parcel
+    Parcel p1;
+    initParcel(&p1, s1, r1, "Books", "Box", 2.5, 30.0, 20.0, 15.0, "In Transit", st1);
+
+    // 3. Call parcelToString and print the output
+    char output[1500];
+    parcelToString(&p1, output);
+    printf("%s", output);
+    
+    return 0;
 }
