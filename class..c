@@ -47,16 +47,16 @@ void initPerson(Person *p, char name[], int phoneNumber, char address[]) {
 }
 
 // Constructor for Staff
-void initDefaultStaff(Staff *st) {
-    initDefaultPerson(&st->info);
-    strcpy(st->staffid, "");
-    strcpy(st->password, "");
+void initDefaultStaff(Staff *p) {
+    initDefaultPerson(&p->info);
+    strcpy(p->staffid, "");
+    strcpy(p->password, "");
 }
 
-void initStaff(Staff *st, char name[], int phone, char address[], char staffId[], char password[]) {
-    initPerson(&st->info, name, phone, address);
-    strcpy(st->staffid, staffId);
-    strcpy(st->password, password);
+void initStaff(Staff *p, char name[], int phone, char address[], char staffId[], char password[]) {
+    initPerson(&p->info, name, phone, address);
+    strcpy(p->staffid, staffId);
+    strcpy(p->password, password);
 }
 
 //constructor for Sander
