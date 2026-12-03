@@ -1,5 +1,3 @@
-#include <stdio.h>
-
 typedef struct {
 	char name[100];
 	int phoneNumber;
@@ -32,7 +30,6 @@ typedef struct {
 	char status[100];
 	Staff staff;
 }Parcel;
-
 //constructor for Person
 
 void initDefaultPerson(Person *p) {
@@ -102,12 +99,12 @@ void setName(Person *p, char newName[]) {
 	strcpy(p->name, newName);
 }
 
-void setPhone(Person *p, int newPhoneNum[]) {
+void setPhone(Person *p, int newPhoneNum) {
 	p->phoneNumber = newPhoneNum;
 }
 
 void setAddress(Person *p, char newAddress[]) {
-	strcpy(p->address, newAddress)
+	strcpy(p->address, newAddress);
 }
 
 //getter for Person
@@ -155,11 +152,11 @@ void setWidth(Parcel *p, double newWidth){
 }
 
 void setHight(Parcel *p, double newHight){
-	p->hight = newHight;
+	p->height = newHight;
 }
 
 void setStatus(Parcel *p, char newStatus[]){
-	strcpy(p->satus, newStatus);
+	strcpy(p->status, newStatus);
 }
 
 void setStaff(Parcel *p, Staff newStaff){
@@ -210,7 +207,7 @@ Staff getStaff(Parcel *p) {
 
 // setter for Staff
 void setStaffId(Staff *p, char staffId[]) {
-    strcpy(p->staffId, staffId);
+    strcpy(p->staffid, staffId);
 }
 
 void setPassword(Staff *p, char password[]) {
@@ -219,10 +216,42 @@ void setPassword(Staff *p, char password[]) {
 
 // getter for Staff
 char* getStaffId(Staff *p) {
-    return p->staffId;
+    return p->staffid;
 }
 
 char* getPassword(Staff *p) {
     return p->password;
 }
 
+// 1. Person toString
+void personToString(Person *p, char buffer[]) {
+    sprintf(buffer, "Name: %s | Phone: %d | Address: %s", p->name, p->phoneNumber, p->address);
+}
+
+// 2. Staff toString
+void staffToString(Staff *st, char buffer[]) {
+    char personStr[350];
+    personToString(&st->info, personStr); // reuse person tostring
+    
+    sprintf(buffer, "%s | Staff ID: %s", personStr, st->staffid);
+}
+
+// 3. Parcel toString
+void parcelToString(Parcel *p, char buffer[]) {
+    char senderStr[350], recipientStr[350], staffStr[450];
+    
+    personToString(&p->sender.info, senderStr);
+    personToString(&p->recipient.info, recipientStr);
+    staffToString(&p->staff, staffStr);
+
+    sprintf(buffer,
+            "=== PARCEL ===\n"
+            "Sender    -> %s\n"
+            "Recipient -> %s\n"
+            "Contents  : %s (%s)\n"
+            "Weight    : %.2f kg | Size: %.1f x %.1f x %.1f cm\n"
+            "Status    : %s\n"
+            "Staff     -> %s\n", senderStr, recipientStr, p->contents, 
+			                     p->packaging, p->weight, p->length, 
+								 p->width, p->height,p->status, staffStr);
+}
