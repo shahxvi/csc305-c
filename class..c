@@ -1,3 +1,5 @@
+#include <stdio.h>
+#include <string.h>
 typedef struct {
 	char name[100];
 	int phoneNumber;
@@ -42,6 +44,19 @@ void initPerson(Person *p, char name[], int phoneNumber, char address[]) {
     strcpy(p->name, name);
     p->phoneNumber = phoneNumber;
     strcpy(p->address, address);
+}
+
+// Constructor for Staff
+void initDefaultStaff(Staff *st) {
+    initDefaultPerson(&st->info);
+    strcpy(st->staffid, "");
+    strcpy(st->password, "");
+}
+
+void initStaff(Staff *st, char name[], int phone, char address[], char staffId[], char password[]) {
+    initPerson(&st->info, name, phone, address);
+    strcpy(st->staffid, staffId);
+    strcpy(st->password, password);
 }
 
 //constructor for Sander
