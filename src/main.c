@@ -19,9 +19,9 @@ int main() {
     initParcel(&parcel1, sender1, recipient1, "Books", "Box", 2.5, 30.0, 20.0, 15.0, "In Transit", staff1);
 
     // 3. Call printParcel and print the output
-    char output[1500];
-    printParcel(&parcel1, output, sizeof(output));
-    printf("%s", output);
+    char parcelOutput[1500];
+    printParcel(&parcel1, parcelOutput, sizeof(parcelOutput));
+    printf("%s", parcelOutput);
     
     return 0;
 }
