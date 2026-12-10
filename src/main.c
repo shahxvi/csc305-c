@@ -1,9 +1,10 @@
 #include "person.h"
 #include "staff.h"
 #include "parcel.h"
+#include "parcel_reader.h"
 #include <stdio.h>
 
-int main() {
+int main(void) {
     // 1. Create data for sender (Person), recipient (Person), and staff
     Person sender1;
     initPerson(&sender1, "Ali", 123456789, "Arau, Perlis");
@@ -22,6 +23,15 @@ int main() {
     char parcelOutput[1500];
     printParcel(&parcel1, parcelOutput, sizeof(parcelOutput));
     printf("%s", parcelOutput);
-    
+
+    printf("\n");
+
+    char parcels[MAX_PARCEL][MAX_CHAR_LENGTH];
+    int parcelCount = readParcel("parcels.csv", ",\n", parcels);
+
+    for (int i = 0; i < parcelCount; i++) {
+        printf("%s\n", parcels[i]);
+    }
+
     return 0;
 }
