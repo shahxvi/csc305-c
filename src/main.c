@@ -4,6 +4,12 @@
 #include "parcel_reader.h"
 #include <stdio.h>
 
+/* TODO:
+    - [ ] Create a menu for customer to check parcel status
+    - [ ] Create a menu for staff to add parcel
+    - [ ] Create a menu for staff to update parcel status
+*/
+
 int main(void) {
     // 1. Create data for sender (Person), recipient (Person), and staff
     Person sender1;
